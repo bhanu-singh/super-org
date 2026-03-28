@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://super-org.local/schemas/task-packet.json",
+  "title": "TaskPacket",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "job_id",
+    "company_id",
+    "agent_id",
+    "employee_role",
+    "employee_instance_id",
+    "task_goal",
+    "time_limit_sec",
+    "approval_mode",
+    "max_iterations",
+    "private_memory_refs",
+    "team_memory_refs",
+    "company_memory_refs",
+    "workspace_path",
+    "requested_outputs",
+    "hermes_model",
+    "hermes_toolsets",
+    "hermes_context_files",
+    "hermes_prompt_template",
+    "hermes_extra_args",
+    "paperclip_env"
+  ],
+  "properties": {
+    "job_id": { "type": "string", "format": "uuid" },
+    "company_id": { "type": "string", "format": "uuid" },
+    "agent_id": { "type": "string", "format": "uuid" },
+    "task_id": { "type": ["string", "null"], "format": "uuid" },
+    "employee_role": { "type": "string" },
+    "employee_instance_id": { "type": "string", "format": "uuid" },
+    "company_goal": { "type": ["string", "null"] },
+    "project_goal": { "type": ["string", "null"] },
+    "task_goal": { "type": "string" },
+    "budget_limit_usd": { "type": ["number", "null"] },
+    "time_limit_sec": { "type": "integer", "minimum": 1 },
+    "approval_mode": { "type": "string", "enum": ["auto", "soft", "hard"] },
+    "max_iterations": { "type": "integer", "minimum": 1 },
+    "private_memory_refs": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" }
+    },
+    "team_memory_refs": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" }
+    },
+    "company_memory_refs": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" }
+    },
+    "workspace_path": { "type": "string" },
+    "workspace_branch": { "type": ["string", "null"] },
+    "requested_outputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "summary",
+          "artifact_links",
+          "status",
+          "cost_breakdown",
+          "candidate_skills"
+        ]
+      }
+    },
+    "hermes_session_id": { "type": ["string", "null"] },
+    "hermes_model": { "type": "string" },
+    "hermes_toolsets": { "type": "array", "items": { "type": "string" } },
+    "hermes_context_files": { "type": "array", "items": { "type": "string" } },
+    "hermes_prompt_template": { "type": "string" },
+    "hermes_extra_args": { "type": "array", "items": { "type": "string" } },
+    "paperclip_env": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

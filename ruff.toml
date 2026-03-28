@@ -1,0 +1,6 @@
+# Ruff config (mirrors [tool.ruff] in pyproject.toml for editors that read ruff.toml only)
+target-version = "py312"
+line-length = 100
+
+[lint]
+select = ["E", "F", "I", "UP", "B"]

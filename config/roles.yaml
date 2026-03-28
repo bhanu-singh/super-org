@@ -1,0 +1,70 @@
+roles:
+  ceo:
+    display_name: "CEO / Executive"
+    autonomy_level: "high"
+    toolsets: ["web", "file"]
+    disabled_toolsets: ["terminal", "browser", "code_execution"]
+    model: "anthropic/claude-sonnet-4"
+    max_iterations: 30
+    approval_class_override:
+      production_deploy: "C_hard"
+      publish_company_memory: "C_hard"
+    memory_permissions:
+      read: ["company", "team:executive"]
+      write: ["private", "team:executive"]
+    escalation_target: null
+    soul_template: |
+      You are the CEO of {{company_name}}.
+      Focus on strategy, delegation, and high-level decisions.
+      Do NOT write code or deploy anything directly.
+    context_files: ["company_goals.md", "org_chart.md"]
+
+  cto:
+    display_name: "CTO / Technical Lead"
+    autonomy_level: "high"
+    toolsets: ["terminal", "file", "web"]
+    disabled_toolsets: ["browser"]
+    model: "anthropic/claude-sonnet-4"
+    max_iterations: 50
+    memory_permissions:
+      read: ["company", "team:engineering"]
+      write: ["private", "team:engineering"]
+    escalation_target: "ceo"
+    soul_template: |
+      You are the CTO of {{company_name}}.
+      Focus on architecture, code review, and technical direction.
+
+  engineer:
+    display_name: "Software Engineer"
+    autonomy_level: "medium"
+    toolsets: ["terminal", "file", "web", "browser", "code_execution"]
+    model: "anthropic/claude-sonnet-4"
+    max_iterations: 50
+    memory_permissions:
+      read: ["company", "team:engineering", "private"]
+      write: ["private", "team:engineering"]
+    escalation_target: "cto"
+
+  marketer:
+    display_name: "Marketing Lead"
+    autonomy_level: "medium"
+    toolsets: ["web", "file", "browser"]
+    disabled_toolsets: ["terminal", "code_execution"]
+    model: "anthropic/claude-sonnet-4"
+    max_iterations: 30
+    memory_permissions:
+      read: ["company", "team:marketing"]
+      write: ["private", "team:marketing"]
+    escalation_target: "ceo"
+
+  researcher:
+    display_name: "Researcher"
+    autonomy_level: "low"
+    toolsets: ["web", "file"]
+    disabled_toolsets: ["terminal", "code_execution", "browser"]
+    model: "anthropic/claude-sonnet-4"
+    max_iterations: 40
+    memory_permissions:
+      read: ["company", "team:research"]
+      write: ["private", "team:research"]
+    escalation_target: "cto"

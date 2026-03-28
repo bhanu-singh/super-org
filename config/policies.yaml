@@ -1,0 +1,17 @@
+approval_classes:
+  A_autonomous:
+    - read_code
+    - draft_internal_notes
+    - summarize_docs
+    - prepare_plans
+  B_soft_approval:
+    - open_pr_draft
+    - generate_customer_content
+    - promote_skill_to_team
+  C_hard_approval:
+    - production_deploy
+    - spend_money
+    - send_external_message
+    - delete_data
+    - change_model_or_policy
+    - publish_company_memory

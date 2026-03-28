@@ -1,0 +1,43 @@
+---
+description: Project Development Guidelines
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# super-org Development Guidelines
+
+Auto-generated from feature plan `001-platform-integration-spec`. Last updated: 2026-03-27
+
+## Active Technologies
+
+- **Language**: Python 3.12+
+- **Services**: execution bridge at repo root (`src/org_adaptor/`); Docker Compose service **`super-org`**; memory-broker, policy-engine, eval-engine (FastAPI + uvicorn)
+- **Libraries**: pydantic / pydantic-settings, httpx, SQLAlchemy 2.x or asyncpg, Redis client
+- **Data**: PostgreSQL 17 + pgvector, Redis 7 (Streams), SQLite or PostgreSQL for execution-bridge job store
+- **Upstream**: Paperclip + Hermes via git submodules (pinned); no forks
+
+## Project Structure
+
+Multi-package monorepo: **execution bridge at repository root** (`pyproject.toml`, `src/org_adaptor/`, `migrations/`), plus `memory-broker/`, `policy-engine/`, `eval-engine/`, `shared/`, `config/`, `infrastructure/`, `tests/`, `docs/`. See `specs/001-platform-integration-spec/plan.md` and `docs/system-architecture.md`.
+
+## Commands
+
+From repository root (adjust when `pyproject.toml` layouts land per package):
+
+```bash
+pytest tests/unit tests/contract -q
+ruff check .
+```
+
+Use Docker Compose for integration tests per `specs/001-platform-integration-spec/quickstart.md`.
+
+## Code Style
+
+Follow Python 3.12+ typing, FastAPI dependency injection patterns, and explicit contracts under `specs/001-platform-integration-spec/contracts/`. Align with `.specify/memory/constitution.md` (no silent failure masking).
+
+## Recent Changes
+
+- **001-platform-integration-spec**: Implementation plan, research, data model, contracts, and quickstart added under `specs/001-platform-integration-spec/`.
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->

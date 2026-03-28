@@ -1,0 +1,9 @@
+# MVP single-company defaults (expand for multi-tenant later)
+company:
+  display_name: "Default company"
+  policy_profile: default
+  max_concurrent_jobs_per_agent: 1
+
+defaults:
+  approval_mode: auto
+  context_packet_max_tokens: 8000

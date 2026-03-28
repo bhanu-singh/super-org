@@ -1,0 +1,80 @@
+services:
+  paperclip:
+    build: ./paperclip
+    ports:
+      - "3100:3100"
+    environment:
+      DATABASE_URL: postgres://paperclip:pw@postgres:5432/paperclip
+    depends_on:
+      - postgres
+
+  super-org:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      DATA_DIR: /data
+      DATABASE_URL: postgresql://superorg:pw@postgres:5432/superorg_adaptor
+      MEMORY_BROKER_URL: http://memory-broker:8081
+      POLICY_ENGINE_URL: http://policy-engine:8082
+      EVAL_ENGINE_URL: http://eval-engine:8083
+      EVENT_BUS_REDIS_URL: redis://redis:6379/0
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - super-org-data:/data
+      - workspaces:/var/workspaces
+    depends_on:
+      - postgres
+      - redis
+
+  memory-broker:
+    build: ./memory-broker
+    ports:
+      - "8081:8081"
+    environment:
+      DATABASE_URL: postgresql://memory:pw@postgres:5432/memory
+      EMBEDDING_PROVIDER: openai
+    depends_on:
+      - postgres
+
+  policy-engine:
+    build: ./policy-engine
+    ports:
+      - "8082:8082"
+    environment:
+      DATABASE_URL: postgresql://policy:pw@postgres:5432/policy
+    depends_on:
+      - postgres
+
+  eval-engine:
+    build: ./eval-engine
+    ports:
+      - "8083:8083"
+    environment:
+      DATABASE_URL: postgresql://eval:pw@postgres:5432/eval
+      LLM_JUDGE_MODEL: anthropic/claude-sonnet-4
+    depends_on:
+      - postgres
+
+  postgres:
+    image: pgvector/pgvector:pg17
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: pw
+    # Create multiple DBs in a follow-up init script; single cluster for MVP compose
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data
+
+volumes:
+  super-org-data:
+  workspaces:
+  pg-data:
+  redis-data:

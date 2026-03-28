@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://super-org.local/schemas/event-envelope.json",
+  "title": "PlatformEventEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "timestamp",
+    "company_id",
+    "correlation_id",
+    "payload"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid" },
+    "event_type": {
+      "type": "string",
+      "description": "e.g. hermes.job.completed, memory.item.ingested"
+    },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "company_id": { "type": "string", "format": "uuid" },
+    "agent_id": { "type": ["string", "null"], "format": "uuid" },
+    "correlation_id": {
+      "type": "string",
+      "description": "run_id or task_id as primary trace key"
+    },
+    "payload": { "type": "object" }
+  }
+}
